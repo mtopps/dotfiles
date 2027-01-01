@@ -1,9 +1,9 @@
 plugin: community.proxmox.proxmox
-url: "https://proxmox.mtopps.xyz"
+url: "{{ lookup('community.general.onepassword', 'proxmox-api-token-ansible', field='url', vault='homelab') }}"
 
-user: "s-ansible@pve"
-token_id: "{{ lookup('community.general.onepassword', 'proxmox_ansible', field='token_id', vault='homelab') }}"
-token_secret: "{{ lookup('community.general.onepassword', 'proxmox_ansible', field='token_secret', vault='homelab') }}"
+user: "{{ lookup('community.general.onepassword', 'proxmox-api-token-ansible', field='token-id', vault='homelab') }}"
+token_id: "{{ lookup('community.general.onepassword', 'proxmox-api-token-ansible', field='token-id', vault='homelab') }}"
+token_secret: "{{ lookup('community.general.onepassword', 'proxmox-api-token-ansible', field='token-secret', vault='homelab') }}"
 
 qemu_extended_statuses: true
 use_extra_vars: true
@@ -13,7 +13,6 @@ want_proxmox_nodes_ansible_host: true
 
 groups:
   # Cloud-init images
-  alpine_hosts: "'alpine' in (proxmox_tags_parsed|list)"
   debian_hosts: "'debian' in (proxmox_tags_parsed|list)"
   docker_hosts: "'docker' in (proxmox_tags_parsed|list)"
   ubuntu_hosts: "'ubuntu' in (proxmox_tags_parsed|list)"
