@@ -1,4 +1,4 @@
-{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.hostname "nimbus") }}
+{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.hostname .hostname) }}
 [defaults]
 retry_files_enabled=False
 host_key_checking=False
