@@ -1,4 +1,4 @@
-{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.hostname .hostname) }}
+{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.hostname "nimbus") }}
 [defaults]
 retry_files_enabled=False
 host_key_checking=False
@@ -6,7 +6,7 @@ forks=50
 timeout=120
 interpreter_discovery=auto
 interpreter_python=/usr/bin/python3
-inventory=./.ansible/inventory/proxmox.yml
+inventory={{ index . "proxmox-inventory" }}
 deprecation_warnings=False
 
 [ssh_connection]
