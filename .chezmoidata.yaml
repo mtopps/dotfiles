@@ -1,4 +1,4 @@
-git_email: "matt@mtopps.com"
+email: "matt@mtopps.com"
 name: "Matthew Topping"
 hostname: "nimbus"
 proxmox-inventory: "~/.ansible/inventory/proxmox.yml"
