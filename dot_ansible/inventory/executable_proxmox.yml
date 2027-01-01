@@ -1,6 +1,7 @@
+---
 plugin: community.proxmox.proxmox
-url: "{{ lookup('community.general.onepassword', 'proxmox-api-token-ansible', field='url', vault='homelab') }}"
 
+url: "{{ lookup('community.general.onepassword', 'proxmox-api-token-ansible', field='website', vault='homelab') }}"
 user: "{{ lookup('community.general.onepassword', 'proxmox-api-token-ansible', field='token-id', vault='homelab') }}"
 token_id: "{{ lookup('community.general.onepassword', 'proxmox-api-token-ansible', field='token-id', vault='homelab') }}"
 token_secret: "{{ lookup('community.general.onepassword', 'proxmox-api-token-ansible', field='token-secret', vault='homelab') }}"
